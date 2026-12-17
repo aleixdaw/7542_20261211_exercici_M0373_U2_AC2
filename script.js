@@ -99,9 +99,10 @@ function executarTasca4() {
 
 // TASCA 5: Suma només dels números parells fins a N
 btnT5.addEventListener('click', executarTasca5);
-let suma = 0
 
 function executarTasca5() {
+
+    let suma = 0; 
     let N = Number(inT5Max.value);
     for (let i = 0; i <= N; i++) {
         if (i % 2 === 0) {
@@ -119,14 +120,14 @@ function executarTasca6() {
     let N = Number(inT6Num.value);
     outT6.textContent = "";
 
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 0; i <= 10; i++) {
         let resultat = N * i;
 
         if (resultat % 5 === 0) {
             resultat = resultat + "⭐";
         }
 
-        outT6.textContent += N + " x " + i + " = " + resultat + "\n";
+        outT6.innerHTML += N + " x " + i + " = " + resultat + "\n"<br>;
     }
 }
 
@@ -139,16 +140,26 @@ function executarTasca6() {
 // TASCA 7: Endevina el número secret (1-10) amb límit de 3 intents
 btnT7.addEventListener('click', executarTasca7);
 
-    const secret = Math.floor(Math.random() * 10) + 1;
+    
     let intents = 0;
 
-function executarTasca7() {
-    let N = Number(inT7Num.value);
-
+    function executarTasca7() {
+    const secret = Math.floor(Math.random() * 10) + 1;
+    let N = Number(inT7Intent.value);
+    let mensaje = "";
     
-        
+        if (intents < 3) {
 
-
-
-}
-
+            if(N === secret) {
+                mensaje = "Has encertat!";
+            }
+            else {
+                menaje = "Has fallat!"
+            }
+            outT7.textContent = mensaje;
+            intents++;
+        if (intents === 3) {
+            btnT7.disabled = true;
+        }
+        }
+    }
