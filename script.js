@@ -17,9 +17,9 @@ function executarTasca1() {
     
     outT1.textContent = massa;
     if (massa < 18.5 || massa > 25) {
-        outT1.className.add = "alerta-activa";
+        outT1.classList.add = "alerta-activa";
     } else {
-        outT1.className.remove = "alerta-activa";
+        outT1.classList.remove = "alerta-activa";
     }
 }
 
@@ -32,14 +32,14 @@ let contador = 0;
 function entrarTasca2() {
     if (contador < 5) {
         contador++;
-        outT2.textContent = contador;
+        outT2.textContent = `Persones dins: ${contador} /5 `;
     }
     comprovarAforament();
 }
 function sortirTasca2() {
     if (contador > 0) {
         contador--;
-        outT2.textContent = contador;
+        outT2.textContent = `Persones dins: ${contador} /5 `;
     }
     comprovarAforament();
 }
@@ -56,12 +56,22 @@ btnT3.addEventListener('click', executarTasca3);
 function executarTasca3() {
     let contrasenya = inT3Pass.value;
     let longitud = contrasenya.length;
-    if (longitud < 6) {
+    if(longitud < 6) {
         outT3.textContent = "Dèbil";
         outT3.style.backgroundColor = "red";
     }
-       
-
+    else if(longitud >= 6 && longitud <= 10) {
+        outT3.textContent = "Mitjana";
+        outT3.style.backgroundColor = "yellow";
+    }
+    else if(longitud > 10) {
+        outT3.textContent = "Forta";
+        outT3.style.backgroundColor = "green";
+    }
+    else{
+        outT3.textContent = "Sin comentarios";
+        outT3.style.backgroundColor = "white";
+    }
 }
 
 // TASCA 4: Calculadora de descompte en botiga
@@ -135,24 +145,7 @@ btnT7.addEventListener('click', executarTasca7);
 function executarTasca7() {
     let N = Number(inT7Num.value);
 
-    if (N === secret) {
-        outT7.textContent = "Has encertat!";
-        btnT7.disabled = true;
-    }
-    else if (secret > N) {
-        outT7.textContent = "El número secret és més alt";
-        intents++;
-    }
-    else {
-        outT7.textContent = "El número secret és més baix";
-        intents++;
-    }
-
-    if (intents >= 3) {
-        outT7.textContent += "\nHas esgotat els intents. El número era " + secret;
-        btnT7.disabled = true;
-    }
-}
+    
         
 
 
