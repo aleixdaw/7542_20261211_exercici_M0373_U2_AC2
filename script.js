@@ -81,10 +81,10 @@ function executarTasca4() {
     let precio = Number(inT4Preu.value);
     let codigo = inT4Codi.value;
 
-    if (codigo === "PROMO10" && precio > 50) {
+    if (codigo === "PROMO10" && precio >= 50) {
         precio = precio * 0.8; 
     }
-    else if (codigo === "PROMO10" || precio > 50) {
+    else if (codigo === "PROMO10" || precio >= 50) {
         precio = precio * 0.9;
     }
     else {
@@ -104,7 +104,7 @@ function executarTasca5() {
 
     let suma = 0; 
     let N = Number(inT5Max.value);
-    for (let i = 0; i <= N; i++) {
+    for (let i = 1; i <= N; i++) {
         if (i % 2 === 0) {
             suma = suma + i;
         }
@@ -118,7 +118,6 @@ btnT6.addEventListener('click', executarTasca6);
 function executarTasca6() {
 
     let N = Number(inT6Num.value);
-    outT6.textContent = "";
 
     for (let i = 0; i <= 10; i++) {
         let resultat = N * i;
@@ -127,7 +126,7 @@ function executarTasca6() {
             resultat = resultat + "⭐";
         }
 
-        outT6.innerHTML += N + " x " + i + " = " + resultat + "\n";
+        outT6.innerHTML += `${N} x ${i} = ${resultat}<br>`;
     }
 }
 
@@ -154,7 +153,13 @@ btnT7.addEventListener('click', executarTasca7);
                 mensaje = "Has encertat!";
             }
             else {
-                menaje = "Has fallat!"
+                mensaje = "Has fallat!"
+                if (N < secret) {
+                    mensaje += " El número secret és més gran.";
+                }
+                else {
+                    mensaje += " El número secret és més petit.";
+                }
             }
             outT7.textContent = mensaje;
             intents++;
