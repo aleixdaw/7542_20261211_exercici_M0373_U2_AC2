@@ -46,7 +46,7 @@ function sortirTasca2() {
 function comprovarAforament() {
     if (contador === 5) {
         outT2.textContent = "AFORAMENT COMPLET";
-        outT2.className.add = "alerta-activa";
+        outT2.classList.add = "alerta-activa";
     }
 }
 
@@ -127,7 +127,7 @@ function executarTasca6() {
             resultat = resultat + "⭐";
         }
 
-        outT6.innerHTML += N + " x " + i + " = " + resultat + "\n"<br>;
+        outT6.innerHTML += N + " x " + i + " = " + resultat + "\n";
     }
 }
 
